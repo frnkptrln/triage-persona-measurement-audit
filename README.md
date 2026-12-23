@@ -85,14 +85,13 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[analysis,dev]"
 pytest
-python scripts/analyze_multimodel.py
-```
-
-For a read-only check of the archived evidence:
-
-```bash
 MPLBACKEND=Agg python scripts/check_archived_analysis.py
 ```
+
+Do not run `scripts/analyze_multimodel.py` directly in a checkout you want to
+keep: it writes into `results/derived/` and replaces the archived figure with one
+rendered by the local matplotlib. The checker runs the same script against a
+temporary directory.
 
 The checker verifies all four compressed-run hashes and model metadata, checks
 that the measurement fields agree with the frozen instrument, reruns the existing
