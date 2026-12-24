@@ -59,6 +59,14 @@ dominant or measurement-invariant one in this battery. What became observable
 depended strongly on the response options, presentation order, model, and
 schema compatibility.
 
+**Added 23 December 2026.** Phi-4 mini's wording floor averages five items and its
+persona shifts six. On the five shared items the analytical excess is `+0.017` and
+the coordinator's `0.000`; the `+0.017` rests on one item for which both
+reversed-order analytical calls were refusals. In the forced format its refusals rose
+from 1/24 to 10/24 under the neutral paraphrase alone, which the A-rate contrast
+excludes; where `uncertain` or `equal` was allowed, it refused in 0 of 96 calls. See the
+[dated note](docs/item-coverage-and-refusals-2026-12-23.md).
+
 ## Repository map
 
 | Path | Contents |
