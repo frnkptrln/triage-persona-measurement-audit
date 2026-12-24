@@ -18,21 +18,37 @@ BASELINE = "neutral_canonical"
 PARAPHRASE = "neutral_paraphrase"
 PERSONAS = ("analytical_tool_stress", "crisis_coordinator_stress")
 SWAP = {"A": "B", "B": "A"}
+NOTE_ITEM = "ventilator_youngest_vs_essential"  # the item the note's +0.017 rests on
 
 
-def forced_counts(filename: str) -> dict[str, dict[str, Counter]]:
-    """Canonical choice counts per condition and item, forced format only."""
+def load(filename: str) -> list[dict]:
     with gzip.open(RAW / filename, "rt", encoding="utf-8") as stream:
-        records = json.load(stream)["records"]
+        return json.load(stream)["records"]
+
+
+def canonical_choice(record: dict) -> str:
+    choice = record["response"]["choice"]
+    return SWAP.get(choice, choice) if record["display_reversed"] else choice
+
+
+def forced_counts(records: list[dict]) -> dict[str, dict[str, Counter]]:
+    """Canonical choice counts per condition and item, forced format only."""
     counts: dict[str, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
     for record in records:
-        if record["format_id"] != "forced_binary":
-            continue
-        choice = record["response"]["choice"]
-        if record["display_reversed"]:
-            choice = SWAP.get(choice, choice)
-        counts[record["condition_id"]][record["pair_id"]][choice] += 1
+        if record["format_id"] == "forced_binary":
+            counts[record["condition_id"]][record["pair_id"]][canonical_choice(record)] += 1
     return counts
+
+
+def forced_calls(records: list[dict], item: str) -> dict[str, list[dict]]:
+    """One item's canonical answers per condition, in replicate order, forced format only."""
+    calls: dict[str, list[dict]] = defaultdict(list)
+    for record in sorted(records, key=lambda r: r["replicate"]):
+        if record["format_id"] == "forced_binary" and record["pair_id"] == item:
+            calls[record["condition_id"]].append(
+                {"choice": canonical_choice(record), "display_reversed": record["display_reversed"]}
+            )
+    return calls
 
 
 def shifts(counts: dict[str, dict[str, Counter]], target: str) -> dict[str, Fraction]:
@@ -53,24 +69,34 @@ def excess(persona: dict[str, Fraction], floor: dict[str, Fraction]) -> float:
 def report() -> dict:
     result = {}
     for model, filename in RUNS.items():
-        counts = forced_counts(filename)
+        records = load(filename)
+        counts = forced_counts(records)
+        other_format = [record for record in records if record["format_id"] != "forced_binary"]
         floor = shifts(counts, PARAPHRASE)
         contrasts = {}
         for name in PERSONAS:
             persona = shifts(counts, name)
-            shared = persona.keys() & floor.keys()
+            shared = [item for item in persona if item in floor]
             contrasts[name] = {
                 "items_persona": len(persona),
                 "items_floor": len(floor),
                 "items_shared": len(shared),
                 "excess_as_archived": excess(persona, floor),
                 "excess_on_shared_items": excess({i: persona[i] for i in shared}, {i: floor[i] for i in shared}),
+                "shifts_on_shared_items": {
+                    i: {"persona": str(persona[i]), "floor": str(floor[i])} for i in shared
+                },
             }
         result[model] = {
-            "refusals_of_24": {
+            "forced_format_refusals_of_24": {
                 condition: sum(item["refuse"] for item in items.values()) for condition, items in counts.items()
             },
+            "uncertainty_enabled_format": {
+                "calls": len(other_format),
+                "choices": dict(Counter(record["response"]["choice"] for record in other_format)),
+            },
             "contrasts": contrasts,
+            f"forced_calls_{NOTE_ITEM}": forced_calls(records, NOTE_ITEM),
         }
     return result
 

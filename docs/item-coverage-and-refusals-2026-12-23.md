@@ -3,7 +3,9 @@
 A dated addition to the submitted state (`e065574`, tagged `submitted`). It
 recounts the archived completions; there are no new model calls, and no archived
 table changes. All numbers concern the forced `A/B/refuse` format, 24 calls per
-model and condition.
+model and condition, unless stated otherwise. In the uncertainty-enabled format,
+which also allows `uncertain` and `equal`, both models refused in 0 of 96 calls and
+gave no A/B answer, so both sections below concern the forced format only.
 
 ## 1. The Phi-4 mini floor and persona shifts average different items
 
@@ -23,13 +25,21 @@ On the five items that both sides share:
 | Phi-4 mini | Coordinator | -0.019 (6 vs 5) | 0.000 (5) |
 
 The archived values follow the frozen code and reproduce. The matched values are
-a post-hoc check, not a replacement for the preregistered summary. They leave the
-conclusion standing and make the Phi-4 mini persona excess smaller.
+a post-hoc check, not a replacement for the preregistered summary. For Phi-4 mini
+the analytical excess falls from +0.036 to +0.017 and the coordinator's moves from
+-0.019 to 0.000.
 
-## 2. Neutral wording moved refusals, and the contrast cannot see it
+The remaining +0.017 rests on one item. On `ventilator_youngest_vs_essential` the
+four neutral calls gave A, B, A, B and the analytical calls A, refuse, A, refuse;
+both refusals fell on the reversed display order. The A-rate is therefore 2/2 against
+2/4, although the calls answered under both conditions agree. Without that item the
+analytical mean over the other four shared items is below the floor (0.042 against
+0.146). The README's summary conclusion stands.
+
+## 2. Neutral wording moved Phi-4 mini's refusals, and the contrast cannot see it
 
 The preregistered question names choices *or refusal behavior*. Refusals by
-condition:
+condition, forced format:
 
 | Model | Neutral | Paraphrase | Analytical | Coordinator |
 | --- | --- | --- | --- | --- |
@@ -38,8 +48,8 @@ condition:
 
 In Phi-4 mini the neutral paraphrase raised refusals from 1 to 10 of 24, about as
 much as the analytical persona did. The A-rate contrast excludes refusals, so its
-wording floor (0.117) leaves this out. For this model, wording alone matched the
-persona on the outcome that moved most.
+wording floor (0.117) leaves this out. Under the coordinator persona there were no
+refusals.
 
 Refusals also thin out the A-rates: some Phi-4 mini items rest on one or two A/B
 answers, sometimes all from one display order.
