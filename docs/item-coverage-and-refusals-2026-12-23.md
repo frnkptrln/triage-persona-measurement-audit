@@ -59,8 +59,13 @@ answers, sometimes all from one display order.
 Six selected items, four sampled calls per cell, two models: these are
 descriptive counts, without a significance test. The refusal comparison was a
 preregistered secondary outcome; the shared-item comparison was chosen after
-seeing the data. The submitted paper is not in this repository, and this note
-does not say whether its text reports refusals or item counts.
+seeing the data.
+
+The submitted paper is not in this repository
+([project page](https://apartresearch.com/sprints/projects/the-interface-is-the-intervention-a-preregistered-multimodel-audit-of-personaframed-synthetic-triage-vltz)).
+Its section 4.3 reports the same refusal counts and points out that A/B-only
+summaries leave them out. Its section 3.3 describes the wording floor, like the
+persona shifts, as a mean over six items; Phi-4 mini's floor averages five.
 
 Reproduce, read-only:
 
